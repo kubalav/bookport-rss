@@ -4,5 +4,6 @@
   "item": "div.bookitem",
   "link": "div.bookitem-title > a",
   "content": "span.bookitem-author",
-  "image": "span.bookitem-cover-inner > img"
+  "image": "span.bookitem-cover-inner > img",
+  "detail": "div.bd-annotation-text"
 }
