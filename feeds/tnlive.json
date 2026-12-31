@@ -4,5 +4,5 @@
   "item": "div.relative.grid.items-start",
   "link": "a.before\\:absolute.before\\:inset-0.before\\:z-10",
   "image": "img.aspect-video.min-w-full.object-cover",
-  "content": ""
+  "detail": "article.relative.flex.flex-col > div.flex.flex-col.gap-6"
 }
