@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 */6 * * *'
+  push:
+    paths: ['feeds/**', 'generate.mjs']
 
 permissions:
   contents: read
@@ -23,7 +25,7 @@ jobs:
           node-version: 24
       - run: npm install playwright@1.65.2
       - run: npx playwright install --with-deps chromium
-      - run: node feed.mjs
+      - run: node generate.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
