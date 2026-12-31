@@ -33,8 +33,21 @@ for (const file of files) {
     }).filter(Boolean), cfg);
     if (!list.length) throw new Error('Žiadne položky');
 
+    if (cfg.detail) {
+      for (const i of list.slice(0, 30)) {
+        try {
+          await page.goto(i.link, { waitUntil: 'domcontentloaded' });
+          const el = await page.waitForSelector(cfg.detail, { state: 'attached', timeout: 15000 });
+          const text = (await el.innerText()).trim();
+          i.content = [i.content, text].filter(Boolean).join('\n\n');
+        } catch {
+          console.log(`Bez obsahu: ${i.link}`);
+        }
+      }
+    }
+
     const items = list.map(i => {
-      const html = (i.image ? `<img src="${esc(i.image)}"><br>` : '') + esc(i.content);
+      const html = (i.image ? `<img src="${esc(i.image)}"><br>` : '') + esc(i.content).replace(/\n/g, '<br>');
       return `<item><title>${esc(i.title)}</title><link>${esc(i.link)}</link>` +
         `<guid>${esc(i.link)}</guid><description>${esc(html)}</description>` +
         (i.image ? `<media:thumbnail url="${esc(i.image)}"/>` : '') + '</item>';
